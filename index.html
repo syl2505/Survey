@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <title>Pink Letter</title>
+    <style>
+      :root {
+        --pink-1: #ffe4f1;
+        --pink-2: #ffc2de;
+        --pink-3: #ff8dc2;
+        --pink-4: #ff5fa8;
+        --pink-5: #ff2f8b;
+        --text: #5a1630; 
+        --white: #fffafc;
+        --shadow: 0 18px 45px rgba(255, 95, 168, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.45), transparent 24%),
+          linear-gradient(135deg, var(--pink-1), var(--pink-2));
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .background-decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .background-decor::before {
+        content: "";
+        position: absolute;
+        inset: -10%;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 20%),
+          radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.35), transparent 18%),
+          radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.25), transparent 24%);
+        animation: drift 10s ease-in-out infinite alternate;
+      }
+
+      .sparkle,
+      .heart-float {
+        position: absolute;
+        opacity: 0.9;
+      }
+
+      .sparkle {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.2) 60%, transparent 70%);
+        animation: sparkleFloat 6s ease-in-out infinite;
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+      }
+
+      .sparkle::before,
+      .sparkle::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: inherit;
+        transform: rotate(45deg);
+        border-radius: inherit;
+      }
+
+      .heart-float {
+        font-size: 1.15rem;
+        color: rgba(255, 95, 168, 0.8);
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+        animation: heartDrift 8s linear infinite;
+      }
+
+      @keyframes drift {
+        0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+        100% { transform: translate3d(2%, 1.4%, 0) scale(1.04); }
+      }
+
+      @keyframes sparkleFloat {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.3; }
+        50% { transform: translate3d(8px, -18px, 0) scale(1.2); opacity: 0.95; }
+      }
+
+      @keyframes heartDrift {
+        0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.2; }
+        25% { opacity: 0.7; }
+        50% { transform: translate3d(16px, -70px, 0) scale(1.05); opacity: 0.95; }
+        100% { transform: translate3d(-8px, -140px, 0) scale(1.2); opacity: 0; }
+      }
+
+      .card {
+        width: min(92vw, 580px);
+        background: linear-gradient(145deg, rgba(255, 251, 253, 0.98), rgba(255, 235, 245, 0.95));
+        position: relative;
+        z-index: 2;
+        border: 2px solid rgba(255, 121, 181, 0.25);
+        box-shadow: var(--shadow);
+        border-radius: 28px;
+        padding: 28px 24px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 55%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .dudu {
+        width: 76px;
+        height: 76px;
+        margin: 6px auto 8px;
+      }
+
+      .dudu svg { display: block; width: 100%; height: 100%; }
+
+      .dudu .arm { transform-origin: 46px 33px; animation: wave 1.2s ease-in-out infinite; }
+
+      @keyframes wave {
+        0% { transform: rotate(0deg); }
+        20% { transform: rotate(-18deg); }
+        50% { transform: rotate(6deg); }
+        80% { transform: rotate(-8deg); }
+        100% { transform: rotate(0deg); }
+      }
+
+      .heart {
+        display: none;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+        line-height: 1.2;
+        letter-spacing: 0.3px;
+      }
+
+      p {
+        margin: 0 auto 22px;
+        font-size: clamp(1rem, 2.2vw, 1.08rem);
+        line-height: 1.75;
+        max-width: 480px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 24px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        min-width: 112px;
+        touch-action: manipulation;
+        box-shadow: 0 8px 18px rgba(255, 95, 168, 0.14);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+      }
+
+      button:active {
+        transform: scale(0.96);
+      }
+
+      .yes-btn {
+        background: linear-gradient(135deg, var(--pink-3), var(--pink-5));
+        color: white;
+        box-shadow: 0 10px 24px rgba(255, 95, 168, 0.25);
+      }
+
+      .no-btn {
+        background: var(--white);
+        color: var(--pink-4);
+        border: 2px solid rgba(255, 121, 181, 0.3);
+      }
+
+      .message {
+        margin-top: 18px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--pink-5);
+        min-height: 28px;
+      }
+
+      .envelope-wrap,
+      .letter {
+        display: none;
+        margin-top: 24px;
+      }
+
+      .envelope-wrap.active,
+      .letter.active {
+        display: block;
+      }
+
+      .envelope {
+        width: 180px;
+        height: 110px;
+        margin: 0 auto 18px;
+        position: relative;
+        background: linear-gradient(180deg, #fff 0%, #ffe8f1 100%);
+        border: 2px solid rgba(255, 95, 168, 0.35);
+        border-radius: 18px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .envelope:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 24px rgba(255, 95, 168, 0.18);
+      }
+
+      .envelope::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, transparent 45%, rgba(255, 95, 168, 0.2) 45%, rgba(255, 95, 168, 0.2) 55%, transparent 55%);
+      }
+
+      .envelope::after {
+        content: "";
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 20px;
+        height: 40px;
+        border-top: 2px solid rgba(255, 95, 168, 0.35);
+        clip-path: polygon(0 0, 50% 100%, 100% 0);
+      }
+
+      .envelope-label {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--pink-4);
+      }
+
+      .letter {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 95, 168, 0.2);
+        border-radius: 18px;
+        padding: 22px 24px;
+        text-align: left;
+        width: min(94%, 520px);
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .bouquet {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(255, 95, 168, 0.25);
+      }
+
+      .tulip {
+        width: 28px;
+        height: 44px;
+        position: relative;
+      }
+
+      .tulip::before,
+      .tulip::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50% 50% 0 0;
+        background: linear-gradient(135deg, #ff87b9, #ff4f94);
+      }
+
+      .tulip::before {
+        left: 0;
+        transform: rotate(-20deg);
+      }
+
+      .tulip::after {
+        right: 0;
+        transform: rotate(20deg);
+      }
+
+      .tulip span {
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 8px;
+        height: 34px;
+        background: linear-gradient(180deg, #8bc34a 0%, #5ca127 100%);
+        transform: translateX(-50%);
+        border-radius: 4px;
+      }
+
+      .bouquet-label {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--pink-4);
+        text-align: center;
+      }
+
+      .letter h2 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+      }
+
+      .letter p {
+        margin: 0 0 12px;
+        line-height: 1.7;
+        color: var(--text);
+        text-align: justify;
+        opacity: 1; 
+      }
+
+      .sparkles {
+        display: none;
+      }
+
+      .audio-hint {
+        margin: 12px auto 0;
+        font-size: 0.9rem;
+        color: var(--pink-4);
+        opacity: 0.8;
+      }
+
+      #backgroundAudio {
+        width: 1px;
+        height: 1px;
+        border: 0;
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 22px 16px;
+          border-radius: 22px;
+        }
+
+        button {
+          min-width: 100px;
+          padding: 12px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-decor" aria-hidden="true">
+      <span class="sparkle" style="top: 12%; left: 14%; animation-delay: 0s;"></span>
+      <span class="sparkle" style="top: 24%; right: 18%; animation-delay: 1.2s;"></span>
+      <span class="sparkle" style="bottom: 20%; left: 22%; animation-delay: 2.4s;"></span>
+      <span class="sparkle" style="bottom: 12%; right: 12%; animation-delay: 3.4s;"></span>
+      <span class="heart-float" style="top: 16%; left: 8%; animation-delay: 0.2s;">♥</span>
+      <span class="heart-float" style="top: 30%; right: 10%; animation-delay: 1.6s;">♡</span>
+      <span class="heart-float" style="bottom: 18%; left: 12%; animation-delay: 2.8s;">♥</span>
+      <span class="heart-float" style="bottom: 10%; right: 20%; animation-delay: 4s;">♡</span>
+    </div>
+
+    <main class="card">
+      <div class="sparkles" aria-hidden="true"></div>
+      <div class="heart"></div>
+      <div class="dudu" aria-hidden="true" title="waving">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="waving character">
+          <defs>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#ff8db8" flood-opacity="0.15" />
+            </filter>
+          </defs>
+          <g filter="url(#soft)">
+            <circle cx="32" cy="28" r="10" fill="#ffd7e8" />
+            <ellipse cx="32" cy="44" rx="16" ry="10" fill="#fff0f6" />
+          </g>
+        
+          <path d="M18 34 C14 34 12 38 14 40" stroke="#ffb3cf" stroke-width="3" fill="none" stroke-linecap="round" />
+         
+          <g class="arm">
+            <path d="M46 30 C54 28 54 36 46 36" stroke="#ffb3cf" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <circle cx="50" cy="26" r="3.5" fill="#ff8dc2" />
+          </g>
+       
+          <circle cx="29" cy="26" r="1.2" fill="#5a1630" />
+          <circle cx="35" cy="26" r="1.2" fill="#5a1630" />
+        </svg>
+      </div>
+      <h1>Will you give me a new chance?</h1>
+      <p>I know I made mistakes, but my heart still believes in us. If you feel even a little bit of love left, please choose gently.</p>
+
+      <div class="buttons">
+        <button class="no-btn" id="noButton">No</button>
+        <button class="yes-btn" id="yesButton">Yes</button>
+      </div>
+
+      <div class="message" id="message">Please think carefully</div>
+
+      <audio id="backgroundAudio" loop playsinline preload="auto">
+        <source src="Nahanap Kita - Amiel Sol (Official Audio).mp3" type="audio/mpeg" />
+      </audio>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="envelope" id="envelope" aria-label="Open the envelope"></div>
+        <p class="envelope-label">Open the envelope</p>
+      </div>
+
+      <div class="letter" id="letterContent">
+        <p>Hi. I know this message might come as a surprise, but I hope you'll give me a few minutes to read it.</p>
+        <p>I know we've only been apart for about two months, and I understand if that feels like a short time. But these past two months have given me a lot of time to think not just about losing you, but about myself. I started seeing my mistakes more clearly, the things I failed to appreciate, the moments where I could've loved you better, and the ways I hurt you. I can't change what happened, and I'm not here to make excuses for it. All I can do is acknowledge it, learn from it, and become a better person because of it.</p>
+        <p>I'm not asking for another chance to go back to our old relationship. I'm asking for a new chance, a chance to build something better than what we had before. I don't want us to repeat the same mistakes. I want us to create something healthier, stronger, and more mature if you're ever willing.</p>
+        <p>One thing I've realized is that I don't want to find someone new just because I have the chance to. I don't want to replace what we had or convince myself that someone else can simply take your place. The truth is, I don't want to start over with a different person. I want to start over, again and again, with the same person who once showed me what gentle love feels like. The same person who taught me how to love with patience, kindness, and sincerity.</p>
+        <p>I also want you to know that I'm not doing this because I feel lonely, because I miss having someone to talk to, or because I simply miss the comfort of being in a relationship. I'm not asking for a new chance just because I want the idea of having a girlfriend again.</p>
+        <p>I'm doing this because this is how I truly feel. This isn't just a passing emotion or something I'm saying because I miss what we had. It's something I've thought about deeply over these past months. My feelings for you didn't disappear when we broke up, they became clearer. This message is one of the ways I want to show you, not just tell you, how much I truly love you. If all I wanted was companionship, I could have tried to move on with someone else. But that's not what I want. What I want is you, not because I need someone, but because, even after everything, you're still the person I choose.</p>
+        <p>And if life gives us that opportunity, I want to learn how to love you again not because I forgot how, but because we've both changed. I want to love the person you've become today, not the version of you I held onto in the past. I want to get to know you all over again, understand you better than before, support your dreams, respect your boundaries, and choose you every single day. I want to fall in love with you again, not by repeating our old story, but by writing a new one together.</p>
+        <p>I know words alone aren't enough. Trust isn't rebuilt through messages, it's rebuilt through consistent actions over time. That's why I'm willing to do whatever it takes to earn your trust again. I'm willing to be patient. I'm willing to listen more, understand you better, and become the partner you deserved from the beginning.</p>
+        <p>If it means starting from zero, then I'm willing to do that too. I'm willing to court you again not because I think grand gestures will fix everything, but because I want to prove, through my actions and consistency, that I've changed. I want to earn your trust the right way this time instead of expecting it to be given.</p>
+        <p>I also realized something about myself. I don't know if it's because I'm getting older or because I've finally matured enough to understand how life really works, but I'm not the same person I used to be. Maybe in the past I've been so immature. Maybe I didn't fully understand what it truly meant to love someone, and maybe there were times when I let my pride, emotions, or lack of understanding get the better of me. Looking back now, I can honestly admit that I still had so much growing to do.</p>
+        <p>I'm not a kid anymore who's only chasing the feeling of being in love or the excitement of having a relationship. As I've grown, I've come to understand that love isn't just about the happy moments or the butterflies. It's about commitment, patience, understanding, forgiveness, and choosing someone even when things become difficult. I know now that real love isn't something you find every day, and it's certainly not something you throw away when life gets hard.</p>
+        <p>That's why I'm here not because I'm simply looking for love, but because I know who I want to love. And if life gives me that opportunity again, I want to learn how to love you better than I did before. I want to become someone who brings you peace instead of pain, someone who listens more, understands more, and loves you in the way you deserve.</p>
+        <p>I'm also not asking you to make a decision today, tomorrow, or even next week. Please don't feel pressured by this message. Take all the time you need. Think about it carefully. I can wait for your answer because I'd rather wait for an honest answer than rush you into one. Whether it takes weeks or months, I want your decision to come from your heart, not because you felt obligated to respond.</p>
+        <p>If, after taking your time, your answer is still no, I promise I'll respect it. I won't hate you or blame you for choosing what's best for yourself. I know that forgiveness and trust aren't things anyone is entitled to. They're gifts that have to be earned.</p>
+        <p>I just didn't want to live with the regret of never telling you how I truly feel. You meant so much to me, and you still do. Losing you made me realize how much I took for granted, and these past months have taught me lessons I wish I had learned while we were still together.</p>
+        <p>So I'm not asking you to believe my words immediately. I'm asking you to give me the opportunity to show you, little by little, that I'm becoming a better person not just for you, but for myself too. And if one day you decide that I'm worthy of a new beginning with you, I promise I won't waste that opportunity.</p>
+        <p>Thank you for reading everything. No matter what happens, I genuinely hope you're happy and at peace. But if there's even the smallest possibility that our story isn't over yet, I'll be here, patiently waiting, hoping that one day we can write a new chapter together not as the people we used to be, but as two people who chose each other again, learned from the past, and loved each other better than before.</p>
+
+        <div class="bouquet" aria-label="Pink tulip bouquet">
+          <div class="tulip"><span></span></div>
+          <div class="tulip"><span></span></div>
+          <div class="tulip"><span></span></div>
+        </div>
+        <p class="bouquet-label">A small bouquet of tulips for you.</p>
+      </div>
+    </main>
+
+    <script>
+      const noButton = document.getElementById("noButton");
+      const yesButton = document.getElementById("yesButton");
+      const message = document.getElementById("message");
+      const backgroundAudio = document.getElementById("backgroundAudio");
+
+      let size = 1;
+      let musicStarted = false;
+
+      const startMusic = () => {
+        if (musicStarted) return;
+        musicStarted = true;
+        backgroundAudio.volume = 0.45;
+        backgroundAudio.play().catch(() => {});
+      };
+
+      document.addEventListener("pointerdown", startMusic, { once: true });
+      noButton.addEventListener("click", startMusic);
+      yesButton.addEventListener("click", startMusic);
+
+      noButton.addEventListener("click", () => {
+        size += 0.12;
+        yesButton.style.transform = `scale(${size})`;
+        yesButton.style.transition = "transform 0.2s ease";
+
+        const messages = [
+          "Aww, are you sure?",
+          "You’re making me blush...",
+          "Please don’t keep me waiting too long.",
+          "I’m getting bigger with hope.",
+          "Just one more chance, please?"
+        ];
+
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        message.textContent = randomMessage;
+      });
+
+      const envelopeWrap = document.getElementById("envelopeWrap");
+      const envelope = document.getElementById("envelope");
+      const letterContent = document.getElementById("letterContent");
+      const introHeading = document.querySelector("main.card > h1");
+      const introText = document.querySelector("main.card > p");
+
+      yesButton.addEventListener("click", () => {
+        document.querySelector(".buttons").style.display = "none";
+        message.style.display = "none";
+        if (introHeading) introHeading.style.display = "none";
+        if (introText) introText.style.display = "none";
+        yesButton.textContent = "Yes";
+        yesButton.style.transform = "scale(1.08)";
+        noButton.disabled = true;
+        noButton.style.opacity = "0.5";
+        envelopeWrap.classList.add("active");
+      });
+
+      envelope.addEventListener("click", () => {
+        startMusic();
+        envelopeWrap.classList.remove("active");
+        letterContent.classList.add("active");
+      });
+
+    </script>
+  </body>
+</html>
